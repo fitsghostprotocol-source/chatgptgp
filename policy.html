@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policies — The Ghost Protocol</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H4MZPRH162"></script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+
+function gtag(){
+  dataLayer.push(arguments);
+}
+
+gtag('js', new Date());
+
+gtag('config', 'G-H4MZPRH162', {
+  page_path: window.location.pathname,
+});
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --red: #ff0000;
+  --black: #000000;
+  --dark: #0a0a0a;
+  --dark2: #111111;
+  --dark3: #1a1a1a;
+  --white: #ffffff;
+  --grey: #888888;
+  --green: #00cc66;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Barlow", sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ANNOUNCEMENT */
+.announcement {
+  background: var(--red); color: var(--white); padding: 10px 0;
+  font-family: "Barlow Condensed", sans-serif; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+  overflow: hidden; white-space: nowrap;
+}
+.marquee-track { display: inline-block; animation: marquee 25s linear infinite; }
+.marquee-track span { margin: 0 40px; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(0,0,0,0.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid #1a1a1a;
+  padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 70px;
+}
+.nav-logo { text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-text { font-family: "Bebas Neue", sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--white); }
+.nav-logo-text span { color: var(--red); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a { color: var(--grey); text-decoration: none; font-family: "Barlow Condensed", sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; }
+.hamburger span { display: block; width: 25px; height: 2px; background: var(--white); }
+.mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(0,0,0,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid #1a1a1a; z-index: 998; padding: 30px 40px; flex-direction: column; gap: 24px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: var(--white); text-decoration: none; font-family: "Bebas Neue", sans-serif; font-size: 28px; letter-spacing: 3px; }
+.mobile-menu a:hover { color: var(--red); }
+
+/* PAGE HEADER */
+.page-header {
+  background: var(--dark); border-bottom: 1px solid #1a1a1a;
+  padding: 70px 40px 56px; position: relative; overflow: hidden;
+}
+.page-header-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 100% at 50% 130%, rgba(255,0,0,0.07) 0%, transparent 70%); }
+.page-header-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,0,0,0.025) 1px, transparent 1px); background-size: 60px 60px; }
+.page-header-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+.page-header-eyebrow { font-family: "Barlow Condensed", sans-serif; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; font-weight: 600; }
+.page-header-title { font-family: "Bebas Neue", sans-serif; font-size: clamp(48px, 8vw, 96px); line-height: 0.9; letter-spacing: 6px; }
+.page-header-title span { color: var(--red); }
+.page-header-sub { font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-top: 16px; }
+
+/* POLICY NAV */
+.policy-nav {
+  position: sticky; top: 70px; z-index: 90;
+  background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+  border-bottom: 1px solid #1a1a1a;
+  padding: 0 40px; overflow-x: auto; white-space: nowrap;
+}
+.policy-nav-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 0; }
+.policy-nav-link {
+  font-family: "Barlow Condensed", sans-serif; font-size: 12px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--grey); text-decoration: none;
+  padding: 16px 20px; border-bottom: 2px solid transparent;
+  transition: all 0.2s; white-space: nowrap; display: inline-block;
+}
+.policy-nav-link:hover { color: var(--white); }
+.policy-nav-link.active { color: var(--red); border-bottom-color: var(--red); }
+
+/* MAIN CONTENT */
+.policy-wrap { max-width: 900px; margin: 0 auto; padding: 60px 40px 100px; }
+
+/* SECTION */
+.policy-section { margin-bottom: 64px; scroll-margin-top: 130px; }
+.section-tag {
+  font-family: "Barlow Condensed", sans-serif; font-size: 10px; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--red); font-weight: 600;
+  margin-bottom: 10px; display: block;
+}
+.section-title {
+  font-family: "Bebas Neue", sans-serif; font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: 4px; margin-bottom: 24px;
+  padding-bottom: 16px; border-bottom: 1px solid #1a1a1a;
+}
+
+/* ALERT BOXES */
+.alert {
+  padding: 16px 20px; margin-bottom: 20px;
+  font-family: "Barlow Condensed", sans-serif; font-size: 13px; letter-spacing: 1px; line-height: 1.6;
+}
+.alert-red { background: rgba(255,0,0,0.06); border: 1px solid rgba(255,0,0,0.2); border-left: 3px solid var(--red); }
+.alert-green { background: rgba(0,204,102,0.06); border: 1px solid rgba(0,204,102,0.15); border-left: 3px solid var(--green); }
+.alert-grey { background: #0d0d0d; border: 1px solid #1a1a1a; border-left: 3px solid #333; }
+.alert strong { color: var(--white); display: block; margin-bottom: 4px; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; }
+
+/* BODY TEXT */
+.policy-body { color: #aaa; font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+.policy-body strong { color: var(--white); }
+.policy-body a { color: var(--red); text-decoration: none; }
+.policy-body a:hover { text-decoration: underline; }
+
+/* CHECKLIST */
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.check-list li {
+  font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 1px;
+  color: #aaa; padding: 12px 16px; background: #0d0d0d; border: 1px solid #1a1a1a;
+  display: flex; gap: 12px; align-items: flex-start; line-height: 1.5;
+}
+.check-list li .icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+.check-list li strong { color: var(--white); }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 2px; margin-bottom: 20px; }
+.step {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 16px 20px; background: #0d0d0d; border: 1px solid #1a1a1a;
+  transition: border-color 0.2s;
+}
+.step:hover { border-color: #2a2a2a; }
+.step-num {
+  font-family: "Bebas Neue", sans-serif; font-size: 32px; color: rgba(255,0,0,0.2);
+  line-height: 1; flex-shrink: 0; width: 32px;
+}
+.step-body { font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 1px; color: #aaa; line-height: 1.6; }
+.step-body strong { color: var(--white); display: block; font-size: 15px; margin-bottom: 2px; }
+
+/* TABLE */
+.policy-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.policy-table th {
+  font-family: "Bebas Neue", sans-serif; font-size: 14px; letter-spacing: 3px;
+  color: var(--grey); text-transform: uppercase; padding: 12px 16px;
+  border-bottom: 1px solid #1a1a1a; text-align: left; background: #0a0a0a;
+}
+.policy-table td {
+  font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 1px;
+  color: #aaa; padding: 14px 16px; border-bottom: 1px solid #111; vertical-align: top;
+  line-height: 1.5;
+}
+.policy-table tr:hover td { background: #0d0d0d; }
+.policy-table td strong { color: var(--white); }
+.tag-yes { color: var(--green); font-weight: 600; }
+.tag-no { color: var(--red); font-weight: 600; }
+
+/* CONTACT CARD */
+.contact-card {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: #111; margin-bottom: 20px;
+}
+.contact-item {
+  background: #0d0d0d; padding: 24px 20px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: background 0.2s;
+}
+.contact-item:hover { background: #111; }
+.contact-label { font-family: "Barlow Condensed", sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--grey); }
+.contact-value { font-family: "Bebas Neue", sans-serif; font-size: 18px; letter-spacing: 2px; }
+.contact-value a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+.contact-value a:hover { color: var(--red); }
+.contact-icon { font-size: 22px; margin-bottom: 4px; }
+
+/* DIVIDER */
+.policy-divider { border: none; border-top: 1px solid #111; margin: 48px 0; }
+
+/* LAST UPDATED */
+.last-updated {
+  font-family: "Barlow Condensed", sans-serif; font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: #333; margin-bottom: 40px;
+}
+
+/* FOOTER */
+footer { background: var(--black); border-top: 1px solid #111; padding: 60px 40px 30px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand-name { font-family: "Bebas Neue", sans-serif; font-size: 32px; letter-spacing: 4px; margin-bottom: 16px; }
+.footer-brand-name span { color: var(--red); }
+.footer-tagline { color: var(--grey); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+.footer-social { display: flex; gap: 12px; }
+.social-link { width: 40px; height: 40px; border: 1px solid #222; display: flex; align-items: center; justify-content: center; color: var(--grey); text-decoration: none; font-size: 16px; transition: all 0.2s; }
+.social-link:hover { border-color: var(--red); color: var(--red); }
+.footer-col h4 { font-family: "Bebas Neue", sans-serif; font-size: 18px; letter-spacing: 3px; margin-bottom: 24px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul a { color: var(--grey); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid #111; padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-copy { color: var(--grey); font-size: 13px; letter-spacing: 1px; }
+.footer-copy span { color: var(--red); }
+
+/* FADE IN */
+.fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .policy-wrap { padding: 40px 20px 80px; }
+  .page-header { padding: 52px 20px 40px; }
+  .policy-nav { padding: 0 20px; }
+  .contact-card { grid-template-columns: 1fr; }
+  footer { padding: 40px 20px 24px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 480px) {
+  .footer-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  <div class="marquee-track">
+    <span>FREE SHIPPING PAN-INDIA</span><span>|</span>
+    <span>CUSTOM TEES FROM ₹799</span><span>|</span>
+    <span>5–7 DAY DELIVERY VIA BLUEDART</span><span>|</span>
+    <span>UNBOXING VIDEO REQUIRED FOR ALL CLAIMS</span><span>|</span>
+    <span>FREE SHIPPING PAN-INDIA</span><span>|</span>
+    <span>CUSTOM TEES FROM ₹799</span><span>|</span>
+    <span>5–7 DAY DELIVERY VIA BLUEDART</span><span>|</span>
+    <span>UNBOXING VIDEO REQUIRED FOR ALL CLAIMS</span><span>|</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.png" alt="The Ghost Protocol" style="height:40px;border-radius:4px;">
+    <span class="nav-logo-text">THE <span>GHOST</span> PROTOCOL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="custom.html">Custom</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="policy.html" class="active">Policies</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <a href="shop.html" style="text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#fff;padding:10px 18px;border:1px solid #333;">SHOP NOW</a>
+    <button class="hamburger" onclick="this.closest('nav').nextElementSibling.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <a href="shop.html">Shop</a>
+  <a href="custom.html">Custom Order</a>
+  <a href="about.html">About</a>
+  <a href="policy.html">Policies</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner fade-in">
+    <p class="page-header-eyebrow">The Ghost Protocol</p>
+    <h1 class="page-header-title">STORE <span>POLICIES</span></h1>
+    <p class="page-header-sub">Shipping · Returns · Refunds · Privacy · Custom Orders</p>
+  </div>
+</div>
+
+<!-- POLICY NAV -->
+<div class="policy-nav">
+  <div class="policy-nav-inner">
+    <a href="#shipping"  class="policy-nav-link active">Shipping</a>
+    <a href="#returns"   class="policy-nav-link">Returns & Replacements</a>
+    <a href="#refunds"   class="policy-nav-link">Refunds</a>
+    <a href="#custom"    class="policy-nav-link">Custom Orders</a>
+    <a href="#cancellation" class="policy-nav-link">Cancellation</a>
+    <a href="#payment"   class="policy-nav-link">Payment</a>
+    <a href="#privacy"   class="policy-nav-link">Privacy</a>
+    <a href="#contact"   class="policy-nav-link">Contact</a>
+  </div>
+</div>
+
+<!-- MAIN POLICY CONTENT -->
+<div class="policy-wrap">
+
+  <p class="last-updated">Last updated: April 2026</p>
+
+  <!-- ── SHIPPING ─────────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="shipping">
+    <span class="section-tag">01 — Shipping Policy</span>
+    <h2 class="section-title">SHIPPING & DELIVERY</h2>
+
+    <div class="alert alert-green">
+      <strong>✓ Free Shipping</strong>
+      All orders ship free across India. No minimum order value required.
+    </div>
+
+    <table class="policy-table">
+      <thead>
+        <tr>
+          <th>Detail</th>
+          <th>Info</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Courier Partner</strong></td><td>BlueDart Air</td></tr>
+        <tr><td><strong>Delivery Time</strong></td><td>5–7 business days after dispatch</td></tr>
+        <tr><td><strong>Coverage</strong></td><td>Pan-India only. No international shipping.</td></tr>
+        <tr><td><strong>Tracking</strong></td><td>Full end-to-end tracking provided via BlueDart</td></tr>
+        <tr><td><strong>Dispatch Time</strong></td><td>2–3 business days after order confirmation</td></tr>
+        <tr><td><strong>Shipping Charges</strong></td><td><span class="tag-yes">₹0 — Always Free</span></td></tr>
+        <tr><td><strong>COD Available</strong></td><td><span class="tag-no">No — Prepaid only</span></td></tr>
+      </tbody>
+    </table>
+
+    <p class="policy-body">
+      Orders are fulfilled and dispatched by <strong>by our trusted fulfillment partner</strong>, 
+      Delivery timelines are estimates and may vary slightly during peak seasons, public holidays, or due to courier delays outside our control.
+    </p>
+
+    <div class="alert alert-grey">
+      <strong>⚠ Undelivered / RTO Orders</strong>
+      If BlueDart is unable to deliver your order (wrong address, nobody available to receive, etc.) and it is returned to origin (RTO), you will need to place a fresh order. Please ensure your delivery address and phone number are correct at the time of ordering.
+    </div>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── RETURNS & REPLACEMENTS ───────────────────────────────── -->
+  <div class="policy-section fade-in" id="returns">
+    <span class="section-tag">02 — Returns & Replacements</span>
+    <h2 class="section-title">RETURNS & REPLACEMENTS</h2>
+
+    <div class="alert alert-green">
+      <strong>✓ Free Replacement — Zero Cost to You</strong>
+      If your order arrives misprinted, damaged, or wrong — we replace it for free. No questions asked.
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;margin-bottom:16px;color:var(--white);">HOW TO CLAIM</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body"><strong>Record an unboxing video</strong>Shoot a continuous, uncut video from the moment you open the package — this is mandatory for all claims.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body"><strong>Photograph the issue</strong>Take clear photos of the defect, mismatch, or damage — alongside the original packaging.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body"><strong>Contact us within 7 days</strong>WhatsApp or email us your unboxing video, photos, and order number within 7 days of delivery. Claims after 7 days will not be accepted.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body"><strong>We review & process</strong>Once verified, your replacement is dispatched or a refund is processed. Typical review time: 2–3 business days.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;margin:28px 0 16px;color:var(--white);">WHAT IS & ISN'T COVERED</h3>
+    <ul class="check-list">
+      <li><span class="icon">✅</span><div><strong>Covered:</strong> Misprinted, damaged in transit, or wrong item sent</div></li>
+      <li><span class="icon">✅</span><div><strong>Covered:</strong> Manufacturing defects verified via unboxing video</div></li>
+      <li><span class="icon">❌</span><div><strong>Not Covered:</strong> Wrong size ordered by the customer</div></li>
+      <li><span class="icon">❌</span><div><strong>Not Covered:</strong> Change of mind or buyer's remorse</div></li>
+      <li><span class="icon">❌</span><div><strong>Not Covered:</strong> Print placement variation within <strong>0.5 inch tolerance</strong> — this is an industry-standard margin for DTG printing</div></li>
+      <li><span class="icon">❌</span><div><strong>Not Covered:</strong> Claims submitted without an unboxing video — <strong>no exceptions</strong></div></li>
+      <li><span class="icon">❌</span><div><strong>Not Covered:</strong> Claims submitted after 7 days of delivery</div></li>
+      <li><span class="icon">❌</span><div><strong>Not Covered:</strong> Damage caused while opening the package with scissors or sharp objects (visible in unboxing video)</div></li>
+    </ul>
+
+    <div class="alert alert-red">
+      <strong>📹 Unboxing Video is Mandatory</strong>
+      Without a valid unboxing video, we cannot verify the cause of any damage or defect. Claims submitted without one will be automatically rejected — this applies to every order, no exceptions. Please record your unboxing video before opening the package.
+    </div>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── REFUNDS ───────────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="refunds">
+    <span class="section-tag">03 — Refund Policy</span>
+    <h2 class="section-title">REFUNDS</h2>
+
+    <p class="policy-body">
+      We issue refunds only in cases where a verified defect, damage, or wrong item is confirmed via unboxing video and photos.
+      Once a claim is approved, the refund is processed back to the original payment method (UPI).
+    </p>
+
+    <table class="policy-table">
+      <thead><tr><th>Scenario</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Damaged / defective item</strong></td><td><span class="tag-yes">Free replacement or full refund</span></td></tr>
+        <tr><td><strong>Wrong item received</strong></td><td><span class="tag-yes">Free replacement or full refund</span></td></tr>
+        <tr><td><strong>Misprintd item</strong></td><td><span class="tag-yes">Free replacement or full refund</span></td></tr>
+        <tr><td><strong>Lost in transit</strong></td><td><span class="tag-yes">Full refund once confirmed lost by courier</span></td></tr>
+        <tr><td><strong>Wrong size ordered by customer</strong></td><td><span class="tag-no">Not eligible</span></td></tr>
+        <tr><td><strong>Change of mind</strong></td><td><span class="tag-no">Not eligible</span></td></tr>
+        <tr><td><strong>No unboxing video</strong></td><td><span class="tag-no">Claim rejected</span></td></tr>
+        <tr><td><strong>Custom orders</strong></td><td><span class="tag-no">Non-refundable (see Custom Policy)</span></td></tr>
+      </tbody>
+    </table>
+
+    <p class="policy-body">
+      Refund timelines after approval: <strong>5–7 business days</strong> to reflect in your account, depending on your bank or UPI provider.
+    </p>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── CUSTOM ORDERS ─────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="custom">
+    <span class="section-tag">04 — Custom Order Policy</span>
+    <h2 class="section-title">CUSTOM ORDERS</h2>
+
+    <div class="alert alert-red">
+      <strong>⚠ Custom Orders Are Non-Refundable</strong>
+      Every custom tee is made exclusively for you from scratch. Once printing begins, we cannot offer refunds or cancellations for custom orders.
+    </div>
+
+    <p class="policy-body">
+      We protect you from our end — you will always receive a <strong>mockup for approval on WhatsApp before we print anything</strong>.
+      You only pay after you approve the design. If the final printed product has a defect or mismatch vs. the approved mockup, our standard replacement policy applies.
+    </p>
+
+    <ul class="check-list">
+      <li><span class="icon">✅</span><div>Mockup sent on WhatsApp within 24 hours of brief submission</div></li>
+      <li><span class="icon">✅</span><div>You approve before any payment or printing</div></li>
+      <li><span class="icon">✅</span><div>If printed product differs from approved mockup — free replacement</div></li>
+      <li><span class="icon">❌</span><div>No refund if you dislike the design after approving the mockup</div></li>
+      <li><span class="icon">❌</span><div>No refund for change of mind after printing begins</div></li>
+      <li><span class="icon">❌</span><div>0.5 inch print tolerance is standard and not grounds for replacement</div></li>
+    </ul>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── CANCELLATION ──────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="cancellation">
+    <span class="section-tag">05 — Cancellation Policy</span>
+    <h2 class="section-title">ORDER CANCELLATIONS</h2>
+
+    <div class="alert alert-red">
+      <strong>✕ Orders Cannot Be Cancelled After Placement</strong>
+      Once your order is placed and payment is received, it enters our fulfilment pipeline immediately. Cancellations are not possible at any stage.
+    </div>
+
+    <p class="policy-body">
+      Please double-check your size, design selection, and delivery address carefully before placing your order.
+      If you spot an error right after ordering, contact us immediately on WhatsApp —
+      while we cannot guarantee cancellation, we will do our best to help if the order has not yet been sent to print.
+    </p>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── PAYMENT ───────────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="payment">
+    <span class="section-tag">06 — Payment Policy</span>
+    <h2 class="section-title">PAYMENT</h2>
+
+    <table class="policy-table">
+      <thead><tr><th>Method</th><th>Accepted</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UPI</strong> (GPay, PhonePe, Paytm, etc.)</td><td><span class="tag-yes">✓ Yes</span></td></tr>
+        <tr><td><strong>Cash on Delivery (COD)</strong></td><td><span class="tag-no">✕ Not Available</span></td></tr>
+        <tr><td><strong>Credit / Debit Card</strong></td><td>Contact us to confirm</td></tr>
+        <tr><td><strong>Net Banking</strong></td><td>Contact us to confirm</td></tr>
+      </tbody>
+    </table>
+
+    <p class="policy-body">
+      All transactions are prepaid. We do not offer Cash on Delivery.
+      For custom orders, payment is collected only <strong>after you approve the mockup</strong> — not at the time of brief submission.
+    </p>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── PRIVACY ───────────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="privacy">
+    <span class="section-tag">07 — Privacy Policy</span>
+    <h2 class="section-title">PRIVACY & DATA</h2>
+
+    <p class="policy-body">
+      At The Ghost Protocol, we respect your privacy. Here's exactly what we collect and why:
+    </p>
+
+    <ul class="check-list">
+      <li><span class="icon">📋</span><div><strong>What we collect:</strong> Your name, phone number, and delivery address — only what's needed to fulfil your order.</div></li>
+      <li><span class="icon">💬</span><div><strong>WhatsApp communication:</strong> Order-related messages are exchanged on WhatsApp. We do not share your number with third parties.</div></li>
+      <li><span class="icon">🚚</span><div><strong>Shared with couriers:</strong> Your name, address, and phone number are shared with our fulfillment partner and BlueDart solely for order fulfilment.</div></li>
+      <li><span class="icon">📊</span><div><strong>No analytics tools:</strong> We do not use Google Analytics, Meta Pixel, or any third-party tracking tools on this website.</div></li>
+      <li><span class="icon">📧</span><div><strong>No marketing emails:</strong> We do not add you to any mailing list or send promotional messages without your explicit consent.</div></li>
+      <li><span class="icon">🗑</span><div><strong>Data deletion:</strong> You can request deletion of your personal data at any time by contacting us on WhatsApp or email.</div></li>
+    </ul>
+
+    <p class="policy-body">
+      This website is hosted on <strong>Netlify</strong>. Netlify may collect standard server logs (IP address, browser type) as part of their infrastructure — this is outside our control.
+      For Netlify's data practices, visit <a href="https://www.netlify.com/privacy/" target="_blank">netlify.com/privacy</a>.
+    </p>
+  </div>
+
+  <hr class="policy-divider">
+
+  <!-- ── CONTACT ───────────────────────────────────────────────── -->
+  <div class="policy-section fade-in" id="contact">
+    <span class="section-tag">08 — Contact Us</span>
+    <h2 class="section-title">GET IN TOUCH</h2>
+
+    <p class="policy-body" style="margin-bottom:24px;">
+      For any policy-related queries, claims, or grievances — reach us on WhatsApp for the fastest response.
+      We typically reply within a few hours.
+    </p>
+
+    <div class="contact-card">
+      <div class="contact-item">
+        <span class="contact-icon">💬</span>
+        <span class="contact-label">WhatsApp</span>
+        <span class="contact-value"><a href="https://wa.me/919799355370" target="_blank">+91 97993 55370</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:fits.ghost.protocol@gmail.com">fits.ghost.protocol@gmail.com</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span class="contact-label">Location</span>
+        <span class="contact-value" style="font-size:14px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">Jaipur, Rajasthan, India</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <span class="contact-label">Response Time</span>
+        <span class="contact-value" style="font-size:14px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">Within a few hours · Mon–Sat</span>
+      </div>
+    </div>
+
+    <div class="alert alert-grey">
+      <strong>📹 For Claims — Always Include:</strong>
+      Unboxing video · Photos of the issue · Order number · Your WhatsApp number
+    </div>
+  </div>
+
+</div><!-- /policy-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">THE <span>GHOST</span> PROTOCOL</div>
+      <p class="footer-tagline">Dark streetwear for the coffee-obsessed, gym-dedicated, and music-driven. Move in silence. Dress louder.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/theghostprotocol.fits" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/919799355370" target="_blank" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">Drop 1 · Coffee / Gym / Music</a></li>
+        <li><a href="shop.html">Drop 2 · New Arrivals</a></li>
+        <li><a href="custom.html">Custom Order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="policy.html#shipping">Shipping Policy</a></li>
+        <li><a href="policy.html#returns">Returns & Replacements</a></li>
+        <li><a href="policy.html#custom">Custom Orders</a></li>
+        <li><a href="policy.html#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="https://www.instagram.com/theghostprotocol.fits" target="_blank">Instagram</a></li>
+        <li><a href="policy.html">Policies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 The Ghost Protocol. Made with <span>♥</span> in Jaipur, India.</p>
+    <p class="footer-copy" style="font-size:11px;">Designed by Ghost · Powered by Protocol</p>
+  </div>
+</footer>
+
+<script>
+// Fade in on scroll
+const fadeEls = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => observer.observe(el));
+
+// Active policy nav on scroll
+const sections = document.querySelectorAll('.policy-section');
+const navLinks = document.querySelectorAll('.policy-nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) current = s.id; });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+
+// Mobile menu
+document.querySelector('.hamburger').addEventListener('click', function() {
+  document.querySelector('.mobile-menu').classList.toggle('open');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Size Guide — The Ghost Protocol</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H4MZPRH162"></script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+
+function gtag(){
+  dataLayer.push(arguments);
+}
+
+gtag('js', new Date());
+
+gtag('config', 'G-H4MZPRH162', {
+  page_path: window.location.pathname,
+});
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #ff0000;
+  --black: #000000;
+  --dark: #0a0a0a;
+  --dark2: #111111;
+  --dark3: #1a1a1a;
+  --white: #ffffff;
+  --grey: #888888;
+  --light-grey: #cccccc;
+  --green: #00cc66;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Barlow", sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/*  ANNOUNCEMENT  */
+.announcement { background: var(--red); color: var(--white); padding: 10px 0; font-family: "Barlow Condensed", sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; overflow: hidden; white-space: nowrap; position: relative; z-index: 100; }
+.marquee-track { display: inline-block; animation: marquee 25s linear infinite; }
+.marquee-track span { margin: 0 40px; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/*  NAV  */
+nav { position: sticky; top: 0; z-index: 999; background: rgba(0,0,0,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid #1a1a1a; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.nav-logo { text-decoration: none; }
+.nav-logo-text { font-family: "Bebas Neue", sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--white); }
+.nav-logo-text span { color: var(--red); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a { color: var(--grey); text-decoration: none; font-family: "Barlow Condensed", sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-links a.active { color: var(--red); border-bottom: 1px solid var(--red); padding-bottom: 2px; }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-icon-btn { background: none; border: none; color: var(--white); cursor: pointer; position: relative; padding: 8px; font-size: 20px; line-height: 1; }
+.nav-badge { position: absolute; top: 2px; right: 2px; background: var(--red); color: white; font-size: 9px; width: 16px; height: 16px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: 700; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; }
+.hamburger span { display: block; width: 25px; height: 2px; background: var(--white); transition: all 0.3s; }
+.mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(0,0,0,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid #1a1a1a; z-index: 998; padding: 30px 40px; flex-direction: column; gap: 24px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: var(--white); text-decoration: none; font-family: "Bebas Neue", sans-serif; font-size: 28px; letter-spacing: 3px; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--red); }
+
+/*  PAGE HEADER  */
+.page-header { background: var(--dark); border-bottom: 1px solid #1a1a1a; padding: 70px 40px 56px; position: relative; overflow: hidden; }
+.page-header-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 50% 130%, rgba(255,0,0,0.06) 0%, transparent 70%); }
+.page-header-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,0,0,0.025) 1px, transparent 1px); background-size: 60px 60px; }
+.page-header-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.page-header-eyebrow { font-family: "Barlow Condensed", sans-serif; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; font-weight: 600; }
+.page-header-title { font-family: "Bebas Neue", sans-serif; font-size: clamp(52px, 9vw, 120px); line-height: 0.88; letter-spacing: 6px; color: var(--white); text-shadow: 0 0 60px rgba(255,0,0,0.12); }
+.page-header-sub { font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); margin-top: 16px; font-weight: 300; }
+.page-header-badge { font-family: "Barlow Condensed", sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); border: 1px solid #222; padding: 10px 20px; align-self: flex-end; white-space: nowrap; }
+.page-header-badge span { color: var(--green); margin-right: 6px; }
+
+/*  MAIN CONTENT WRAPPER  */
+.sg-wrap { max-width: 1200px; margin: 0 auto; padding: 72px 40px 80px; }
+
+/*  FIT TIP ALERT  */
+.fit-tip {
+  display:flex;
+  align-items:flex-start;
+  gap:28px;
+
+  background:
+  rgba(255,0,0,0.08);
+
+  border:
+  1px solid rgba(255,0,0,0.32);
+
+  border-left:
+  5px solid var(--red);
+
+  padding:38px 44px;
+
+  margin-bottom:72px;
+
+  max-width:1000px;
+
+  margin-left:auto;
+  margin-right:auto;
+}
+  animation: fadeUp 0.6s ease both;
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.fit-tip-icon { font-size: 50px; flex-shrink: 0; margin-top: 1px; }
+.fit-tip-body { }
+.fit-tip-label { font-family: "Bebas Neue", sans-serif; font-size: 50px; letter-spacing: 3px; color: var(--red); margin-bottom: 5px; }
+.fit-tip-text { font-family: "Barlow Condensed", sans-serif; font-size: 25px; letter-spacing: 1px; color: var(--light-grey); line-height: 1.6; }
+.fit-tip-text strong { color: var(--white); }
+
+
+/*  CART / WISHLIST DRAWERS  */
+.drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.drawer-backdrop.open { opacity: 1; pointer-events: all; }
+.side-drawer { position: fixed; top: 0; right: 0; width: 420px; height: 100vh; background: var(--dark2); z-index: 1001; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94); display: flex; flex-direction: column; border-left: 1px solid #222; }
+.side-drawer.open { transform: translateX(0); }
+.drawer-header { padding: 28px 28px 20px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+.drawer-header h3 { font-family: "Bebas Neue", sans-serif; font-size: 24px; letter-spacing: 3px; }
+.drawer-close { background: none; border: none; color: var(--grey); cursor: pointer; font-size: 28px; line-height: 1; transition: color 0.2s; }
+.drawer-close:hover { color: var(--white); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 20px 28px; }
+.drawer-footer { padding: 20px 28px 28px; border-top: 1px solid #222; }
+.drawer-empty { text-align: center; padding: 60px 0; color: var(--grey); }
+.drawer-empty .empty-icon { font-size: 48px; margin-bottom: 16px; }
+.drawer-empty p { font-family: "Barlow Condensed", sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+.cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1a1a1a; align-items: flex-start; }
+.cart-item-thumb { width: 75px; height: 95px; flex-shrink: 0; background: var(--dark3); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-family: "Bebas Neue", sans-serif; font-size: 15px; letter-spacing: 1px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-meta { font-size: 12px; color: var(--grey); margin-bottom: 10px; }
+.cart-item-price { font-family: "Bebas Neue", sans-serif; font-size: 18px; color: var(--red); }
+.qty-controls { display: flex; align-items: center; margin-bottom: 6px; }
+.qty-btn { width: 28px; height: 28px; background: #1a1a1a; border: 1px solid #333; color: var(--white); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.qty-btn:hover { background: var(--red); border-color: var(--red); }
+.qty-num { width: 36px; height: 28px; background: #111; border-top: 1px solid #333; border-bottom: 1px solid #333; display: flex; align-items: center; justify-content: center; font-family: "Bebas Neue", sans-serif; font-size: 16px; }
+.cart-item-remove { background: none; border: none; color: #444; cursor: pointer; font-size: 18px; transition: color 0.2s; padding: 4px; }
+.cart-item-remove:hover { color: var(--red); }
+.cart-grand-total { display: flex; justify-content: space-between; margin-bottom: 20px; font-family: "Bebas Neue", sans-serif; font-size: 28px; letter-spacing: 2px; }
+.cart-grand-total span:last-child { color: var(--red); }
+.free-ship { font-size: 11px; color: var(--green); letter-spacing: 2px; text-transform: uppercase; font-family: "Barlow Condensed", sans-serif; text-align: center; margin-bottom: 14px; }
+.checkout-btn { width: 100%; background: var(--red); border: none; color: white; padding: 18px; font-family: "Bebas Neue", sans-serif; font-size: 20px; letter-spacing: 4px; cursor: pointer; transition: all 0.2s; clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); }
+.checkout-btn:hover { background: #ff2222; }
+.wishlist-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1a1a1a; align-items: center; }
+.wishlist-item-thumb { width: 75px; height: 95px; flex-shrink: 0; background: var(--dark3); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.wishlist-item-info { flex: 1; min-width: 0; }
+.wishlist-item-name { font-family: "Bebas Neue", sans-serif; font-size: 15px; letter-spacing: 1px; margin-bottom: 4px; }
+.wishlist-item-price { font-family: "Bebas Neue", sans-serif; font-size: 16px; color: var(--red); margin-bottom: 10px; }
+.wishlist-move-btn { background: var(--red); border: none; color: white; padding: 8px 16px; font-family: "Bebas Neue", sans-serif; font-size: 13px; letter-spacing: 2px; cursor: pointer; transition: background 0.2s; }
+.wishlist-move-btn:hover { background: #ff2222; }
+.wishlist-remove-btn { background: none; border: none; color: #444; cursor: pointer; font-size: 18px; transition: color 0.2s; padding: 4px; margin-left: 8px; }
+.wishlist-remove-btn:hover { color: var(--red); }
+
+/*  FOOTER  */
+footer { background: var(--black); border-top: 1px solid #111; padding: 60px 40px 30px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand-name { font-family: "Bebas Neue", sans-serif; font-size: 32px; letter-spacing: 4px; margin-bottom: 16px; }
+.footer-brand-name span { color: var(--red); }
+.footer-tagline { color: var(--grey); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+.footer-social { display: flex; gap: 12px; }
+.social-link { width: 40px; height: 40px; border: 1px solid #222; display: flex; align-items: center; justify-content: center; color: var(--grey); text-decoration: none; font-size: 16px; transition: all 0.2s; }
+.social-link:hover { border-color: var(--red); color: var(--red); }
+.footer-col h4 { font-family: "Bebas Neue", sans-serif; font-size: 18px; letter-spacing: 3px; margin-bottom: 24px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul a { color: var(--grey); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid #111; padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-copy { color: var(--grey); font-size: 13px; letter-spacing: 1px; }
+.footer-copy span { color: var(--red); }
+
+/*  TOAST  */
+.toast { position: fixed; bottom: 30px; right: 30px; background: var(--dark2); border: 1px solid #222; border-left: 3px solid var(--red); padding: 16px 24px; z-index: 3000; transform: translateY(100px); opacity: 0; transition: all 0.3s; font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 1px; max-width: 300px; pointer-events: none; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/*  FADE IN  */
+.fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/*  RESPONSIVE  */
+@media (max-width: 960px) {
+  .measure-grid { grid-template-columns: 1fr; }
+  .measure-visual-row { grid-template-columns: 1fr; }
+  .compare-strip { grid-template-columns: repeat(3, 1fr); }
+  .sg-wrap { padding: 52px 24px 60px; }
+  .page-header { padding: 52px 24px 40px; }
+  footer { padding: 40px 20px 24px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 720px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .compare-strip { grid-template-columns: repeat(2, 1fr); }
+  .size-tabs { gap: 0; }
+  .size-tab { padding: 12px 14px; font-size: 11px; letter-spacing: 1px; }
+  .side-drawer { width: 100vw; }
+}
+@media (max-width: 480px) {
+  .compare-strip { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .measure-visual-row { grid-template-columns: 1fr; }
+  .size-tab { padding: 10px 10px; font-size: 10px; }
+}
+</style>
+<script>try{localStorage.removeItem("tgp_products");}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  <div class="marquee-track">
+    <span> MEASURE TWICE · ORDER ONCE</span><span>|</span>
+    <span>SIZE UP FOR AN OVERSIZED FIT</span><span>|</span>
+    <span> FREE SHIPPING ON ALL ORDERS</span><span>|</span>
+    <span>TEES FROM ₹799</span><span>|</span>
+    <span>DM FOR CUSTOM ORDERS </span><span>|</span>
+    <span> MEASURE TWICE · ORDER ONCE</span><span>|</span>
+    <span>SIZE UP FOR AN OVERSIZED FIT</span><span>|</span>
+    <span> FREE SHIPPING ON ALL ORDERS</span><span>|</span>
+    <span>TEES FROM ₹799</span><span>|</span>
+    <span>DM FOR CUSTOM ORDERS </span><span>|</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="images/logo.png" alt="The Ghost Protocol" style="height: 40px; margin-right: 12px; border-radius: 4px;">
+    <span class="nav-logo-text">THE <span>GHOST</span> PROTOCOL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="custom.html">Custom</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="size-guide.html" class="active">Size Guide</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="shop.html" class="nav-icon-btn" style="text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#fff;padding:10px 18px;border:1px solid #333;">SHOP NOW</a>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="shop.html"       onclick="closeMobileMenu()">Shop</a>
+  <a href="custom.html"     onclick="closeMobileMenu()">Custom Order</a>
+  <a href="about.html"      onclick="closeMobileMenu()">About</a>
+  <a href="size-guide.html" onclick="closeMobileMenu()">Size Guide</a>
+  <a href="faq.html"        onclick="closeMobileMenu()">FAQ</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  
+  
+  <div class="page-header-inner">
+    <div>
+      <p class="page-header-eyebrow">Fit Guide</p>
+      <h1 class="page-header-title">SIZE<br>GUIDE</h1>
+      <p class="page-header-sub">All measurements in inches · Body measurements, not garment</p>
+    </div>
+   
+<div class="page-header-badge"><span></span> 240 GSM Oversized + Polo · XS to 3XL</div>
+
+
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="sg-wrap">
+
+  <!--  FIT TIP ALERT  -->
+  <div class="fit-tip fade-in">
+    
+    <div class="fit-tip-body">
+      <div class="fit-tip-label">Fit Tip — Read Before Ordering</div>
+      <div class="fit-tip-text">
+        We recommend <strong>sizing down for a relaxed oversized fit.</strong>
+        If you're between sizes or prefer a relaxed, streetwear silhouette, always go one size down.
+        All Ghost Protocol tees are designed with a <strong>relaxed boxy cut</strong> —
+        they're meant to feel generous. When in doubt, check the garment measurements below and lay your favourite tee flat to compare.
+        Tolerance of <strong>±0.5 inches</strong> is standard and not covered under returns.
+      </div>
+    </div>
+  </div>
+
+  
+
+
+
+    <!-- TABS -->
+    
+<section class="size-guide-section">
+  <div class="sg-inner">
+    <div class="sg-header">
+      <p class="sg-eyebrow">Size Guide</p>
+      <h2 class="sg-title">FIND YOUR FIT</h2>
+      <p class="sg-subtitle">Select your fabric below to view the correct size chart.</p>
+    </div>
+
+<div class="sg-tabs">
+
+  <button class="sg-tab active" onclick="switchTab(0)">
+    Terry Oversized
+  </button>
+
+  <button class="sg-tab" onclick="switchTab(1)">
+    Oversized Classic
+  </button>
+
+  <button class="sg-tab" onclick="switchTab(2)">
+    Polo
+  </button>
+
+  <button class="sg-tab" onclick="switchTab(3)">
+    Classic Crew
+  </button>
+
+  <button class="sg-tab" onclick="switchTab(4)">
+    Cotton Stretch
+  </button>
+
+</div>
+
+<div class="sg-panel active" id="sg-panel-0">
+
+  <p class="sg-desc">
+    Terry Oversized Tee
+  </p>
+
+  <table class="sg-table">
+
+    <thead>
+      <tr>
+        <th>Size</th>
+        <th>Chest</th>
+        <th>Length</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>XS</td><td>39"</td><td>26"</td></tr>
+      <tr><td>S</td><td>41"</td><td>27"</td></tr>
+      <tr><td>M</td><td>43"</td><td>28"</td></tr>
+      <tr><td>L</td><td>45"</td><td>29"</td></tr>
+      <tr><td>XL</td><td>47"</td><td>30"</td></tr>
+      <tr><td>2XL</td><td>49"</td><td>31"</td></tr>
+      <tr><td>3XL</td><td>51"</td><td>32"</td></tr>
+    </tbody>
+
+  </table>
+
+  <p class="sg-note">
+    All measurements are in inches.
+  </p>
+
+</div>
+
+<div class="sg-panel" id="sg-panel-1">
+
+  <p class="sg-desc">
+    Oversized Classic T-Shirt
+  </p>
+
+  <table class="sg-table">
+
+    <thead>
+      <tr>
+        <th>Size</th>
+        <th>Chest</th>
+        <th>Length</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>XS</td><td>40"</td><td>27"</td></tr>
+      <tr><td>S</td><td>42"</td><td>28"</td></tr>
+      <tr><td>M</td><td>44"</td><td>29"</td></tr>
+      <tr><td>L</td><td>46"</td><td>30"</td></tr>
+      <tr><td>XL</td><td>48"</td><td>31"</td></tr>
+      <tr><td>2XL</td><td>50"</td><td>32"</td></tr>
+    </tbody>
+
+  </table>
+
+  <p class="sg-note">
+    All measurements are in inches.
+  </p>
+
+</div>
+
+<div class="sg-panel" id="sg-panel-2">
+
+  <p class="sg-desc">
+    220 GSM Premium Polo
+  </p>
+
+  <table class="sg-table">
+
+    <thead>
+      <tr>
+        <th>Size</th>
+        <th>Chest</th>
+        <th>Length</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>S</td><td>38"</td><td>26"</td></tr>
+      <tr><td>M</td><td>40"</td><td>27"</td></tr>
+      <tr><td>L</td><td>42"</td><td>28"</td></tr>
+      <tr><td>XL</td><td>44"</td><td>29"</td></tr>
+      <tr><td>2XL</td><td>46"</td><td>30"</td></tr>
+      <tr><td>3XL</td><td>48"</td><td>31"</td></tr>
+    </tbody>
+
+  </table>
+
+  <p class="sg-note">
+    All measurements are in inches.
+  </p>
+
+</div>
+
+<div class="sg-panel" id="sg-panel-3">
+
+  <p class="sg-desc">
+    Classic Crew T-Shirt
+  </p>
+
+  <table class="sg-table">
+
+    <thead>
+      <tr>
+        <th>Size</th>
+        <th>Chest</th>
+        <th>Length</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>XS</td><td>36"</td><td>25"</td></tr>
+      <tr><td>S</td><td>38"</td><td>26"</td></tr>
+      <tr><td>M</td><td>40"</td><td>27"</td></tr>
+      <tr><td>L</td><td>42"</td><td>28"</td></tr>
+      <tr><td>XL</td><td>44"</td><td>29"</td></tr>
+      <tr><td>2XL</td><td>46"</td><td>30"</td></tr>
+      <tr><td>3XL</td><td>48"</td><td>31"</td></tr>
+      <tr><td>4XL</td><td>50"</td><td>32"</td></tr>
+      <tr><td>5XL</td><td>52"</td><td>32"</td></tr>
+      <tr><td>6XL</td><td>56"</td><td>33"</td></tr>
+      <tr><td>7XL</td><td>60"</td><td>33"</td></tr>
+    </tbody>
+
+  </table>
+
+  <p class="sg-note">
+    All measurements are in inches.
+  </p>
+
+</div>
+
+<div class="sg-panel" id="sg-panel-4">
+
+  <p class="sg-desc">
+    Cotton Stretch T-Shirt
+  </p>
+
+  <table class="sg-table">
+
+    <thead>
+      <tr>
+        <th>Size</th>
+        <th>Chest</th>
+        <th>Length</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>XS</td><td>36"</td><td>25"</td></tr>
+      <tr><td>S</td><td>38"</td><td>26"</td></tr>
+      <tr><td>M</td><td>40"</td><td>27"</td></tr>
+      <tr><td>L</td><td>42"</td><td>28"</td></tr>
+      <tr><td>XL</td><td>44"</td><td>29"</td></tr>
+      <tr><td>2XL</td><td>46"</td><td>30"</td></tr>
+      <tr><td>3XL</td><td>48"</td><td>31"</td></tr>
+    </tbody>
+
+  </table>
+
+  <p class="sg-note">
+    All measurements are in inches.
+  </p>
+
+</div>
+
+<style>
+.size-guide-section { padding: 80px 40px; background: var(--dark, #0a0a0a); }
+.sg-inner { max-width: 860px; margin: 0 auto; }
+.sg-header { text-align: center; margin-bottom: 48px; }
+.sg-eyebrow { font-family: "Barlow Condensed", sans-serif; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: #ff0000; margin-bottom: 10px; font-weight: 600; }
+.sg-title { font-family: "Bebas Neue", sans-serif; font-size: clamp(42px,7vw,90px); letter-spacing: 6px; color: #fff; line-height: 0.9; margin-bottom: 16px; }
+.sg-subtitle { font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #888; }
+.sg-tabs { overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:6px; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; justify-content: center; }
+.sg-tab { background: #111; border: 1px solid #222; color: #888; padding: 10px 20px; font-family: "Barlow Condensed", sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+.sg-tab:hover { border-color: #ff0000; color: #fff; }
+.sg-tab.active { background: #ff0000; border-color: #ff0000; color: #fff; }
+.sg-panel { display: none; }
+.sg-panel.active { display: block; }
+.sg-desc { font-family: "Barlow Condensed", sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 20px; }
+.sg-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.sg-table th { font-family: "Barlow Condensed", sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #ff0000; padding: 12px 20px; border-bottom: 1px solid #222; text-align: left; font-weight: 600; }
+.sg-table td { font-family: "Barlow Condensed", sans-serif; font-size: 14px; letter-spacing: 1px; color: #fff; padding: 14px 20px; border-bottom: 1px solid #1a1a1a; }
+.sg-table tr:hover td { background: #111; }
+.sg-note { font-family: "Barlow", sans-serif; font-size: 12px; color: #555; line-height: 1.6; }
+@media (max-width: 600px) { .size-guide-section { padding: 60px 20px; } .sg-table td, .sg-table th { padding: 10px 12px; } }
+</style>
+
+<script>
+function switchTab(index){
+
+  const tabs =
+  document.querySelectorAll(".sg-tab");
+
+  const panels =
+  document.querySelectorAll(".sg-panel");
+
+  tabs.forEach((tab,i)=>{
+    tab.classList.toggle(
+      "active",
+      i === index
+    );
+  });
+
+  panels.forEach((panel,i)=>{
+    panel.classList.toggle(
+      "active",
+      i === index
+    );
+  });
+
+}
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name"> THE <span>GHOST</span> PROTOCOL</div>
+      <p class="footer-tagline">Dark streetwear for the coffee-obsessed, gym-dedicated, and music-driven. Move in silence. Dress louder.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/theghostprotocol.fits/" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/919799355370" target="_blank" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul>
+      <li><a href="shop.html">Drop 001 — Coffee</a></li>
+      <li><a href="shop.html">Drop 002 — Gym</a></li>
+      <li><a href="shop.html">Drop 003 — Music</a></li>
+      <li><a href="custom.html">Custom Order</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Help</h4><ul>
+      <li><a href="size-guide.html">Size Guide</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="faq.html">Returns Policy</a></li>
+      <li><a href="https://wa.me/919799355370" target="_blank">Contact Us</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="https://www.instagram.com/theghostprotocol.fits/" target="_blank">Instagram</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 The Ghost Protocol. Made with <span></span> in Jaipur, India.</p>
+    <p class="footer-copy" style="font-size:11px;">Designed by Ghost • Powered by Protocol</p>
+  </div>
+</footer>
+
+<!-- DRAWERS -->
+
+<div class="side-drawer" id="cartDrawer">
+  <div class="drawer-header"><h3>YOUR BAG </h3><button class="drawer-close" onclick="closeCart()">×</button></div>
+  <div class="drawer-body" id="cartBody"><div class="drawer-empty"><div class="empty-icon">🛒</div><p>Your bag is empty</p></div></div>
+  <div class="drawer-footer" id="cartFooter" style="display:none;">
+    <div class="cart-grand-total"><span>Total</span><span id="cartTotalAmt">₹0</span></div>
+    <div class="free-ship"> FREE SHIPPING INCLUDED</div>
+    <button class="checkout-btn" onclick="window.location.href='checkout.html'">CHECKOUT →</button>
+  </div>
+</div>
+<div class="side-drawer" id="wishlistDrawer">
+  <div class="drawer-header"><h3>WISHLIST </h3><button class="drawer-close" onclick="closeWishlist()">×</button></div>
+  <div class="drawer-body" id="wishlistBody"><div class="drawer-empty"><div class="empty-icon">🤍</div><p>Your wishlist is empty</p></div></div>
+</div>
+
+
+<script>
+//  KEYS 
+const CART_KEY     = 'tgp_cart';
+const WISHLIST_KEY = 'tgp_wishlist';
+function ls_get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
+function ls_set(k, v)  { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+let cart     = ls_get(CART_KEY, []);
+let wishlist = ls_get(WISHLIST_KEY, []);
+
+
+
+//  CART UI 
+function updateCartUI() {
+  const count = cart.reduce((a, i) => a + i.qty, 0);
+  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count; badge.style.display = count > 0 ? 'flex' : 'none';
+  const body = document.getElementById('cartBody'), footer = document.getElementById('cartFooter');
+  if (!cart.length) {
+    body.innerHTML = '<div class="drawer-empty"><div class="empty-icon">🛒</div><p>Your bag is empty</p></div>';
+    footer.style.display = 'none';
+  } else {
+    body.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-thumb">${i.icon || '👻'}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-meta">Size: ${i.size}</div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${i.id},'${i.size}',-1)">−</button>
+            <div class="qty-num">${i.qty}</div>
+            <button class="qty-btn" onclick="changeQty(${i.id},'${i.size}',1)">+</button>
+          </div>
+          <div class="cart-item-price">₹${i.price * i.qty}</div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i.id},'${i.size}')">×</button>
+      </div>`).join('');
+    document.getElementById('cartTotalAmt').textContent = '₹' + total;
+    footer.style.display = 'block';
+  }
+}
+function removeFromCart(id, size) { cart = cart.filter(i => !(i.id===id && i.size===size)); ls_set(CART_KEY,cart); updateCartUI(); }
+function changeQty(id, size, d) { const i = cart.find(x=>x.id===id&&x.size===size); if(!i) return; i.qty+=d; if(i.qty<=0) removeFromCart(id,size); else { ls_set(CART_KEY,cart); updateCartUI(); } }
+
+//  WISHLIST UI 
+function updateWishlistUI() {
+  const badge = document.getElementById('wishlistBadge');
+  badge.textContent = wishlist.length; badge.style.display = wishlist.length > 0 ? 'flex' : 'none';
+  const body = document.getElementById('wishlistBody');
+  if (!wishlist.length) { body.innerHTML = '<div class="drawer-empty"><div class="empty-icon">🤍</div><p>Your wishlist is empty</p></div>'; return; }
+  body.innerHTML = wishlist.map(i => `
+    <div class="wishlist-item">
+      <div class="wishlist-item-thumb">${i.icon || '👻'}</div>
+      <div class="wishlist-item-info">
+        <div class="wishlist-item-name">${i.name}</div>
+        <div class="wishlist-item-price">₹${i.price}</div>
+      </div>
+      <button class="wishlist-remove-btn" onclick="removeFromWishlist(${i.id})">×</button>
+    </div>`).join('');
+}
+function removeFromWishlist(pid) { wishlist = wishlist.filter(w=>w.id!==pid); ls_set(WISHLIST_KEY,wishlist); updateWishlistUI(); }
+
+//  DRAWERS 
+function openCart()      { document.getElementById('wishlistDrawer').classList.remove('open'); document.getElementById('cartDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); }
+function closeCart()     { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); }
+function openWishlist()  { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('wishlistDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); }
+function closeWishlist() { document.getElementById('wishlistDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); }
+function closeAllDrawers() { closeCart(); closeWishlist(); }
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMobileMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+
+//  TOAST 
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+//  FADE OBSERVER 
+const fadeObserver = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); } }),
+  { threshold: 0.06 }
+);
+document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+//  INIT 
+updateCartUI();
+updateWishlistUI();
+</script>
+</body>
+</html>
